@@ -16,7 +16,7 @@
   <header class="navbar">
     <a href="../index.html" class="nav-brand">
       <span>⚡ spec-to-dom</span>
-      <span class="brand-badge">v1.2.1</span>
+      <span class="brand-badge">v1.3.1</span>
     </a>
     <ul class="nav-links">
       <li><a href="../index.html">Story</a></li>
@@ -76,7 +76,7 @@ yarn add spec-to-dom</code></pre>
             <button class="copy-btn">Copy</button>
           </div>
           <pre><code>&lt;script type="module"&gt;
-  import appendToDom from "https://cdn.jsdelivr.net/npm/spec-to-dom@1.2.1/src/index.js";
+  import appendToDom from "https://cdn.jsdelivr.net/npm/spec-to-dom@1.3.1/src/index.js";
   
   const heading = document.createElement("h1");
   heading.textContent = "Mounted via CDN!";
@@ -105,7 +105,7 @@ yarn add spec-to-dom</code></pre>
 const mountedContainer = appendToDom({
   buildSpec,        // HTMLElement | Array<HTMLElement> | NodeList | HTMLCollection
   targetHtmlId,     // string (HTML ID of the container element)
-  appendPosition,   // "append" | "prepend" (optional, default: "append")
+  appendPosition,   // "append" | "prepend" | "replace" (optional, default: "append")
   showLog           // boolean (optional, default: false)
 });</code></pre>
         </div>
@@ -140,9 +140,9 @@ const mountedContainer = appendToDom({
               </tr>
               <tr>
                 <td><span class="inline-code">appendPosition</span></td>
-                <td><span class="inline-code">"append" | "prepend"</span></td>
+                <td><span class="inline-code">"append" | "prepend" | "replace"</span></td>
                 <td><span class="inline-code">"append"</span></td>
-                <td>When set to <span class="inline-code">"prepend"</span>, inserts items before existing children. For single elements with <span class="inline-code">"append"</span>, replaces container content.</td>
+                <td><span class="inline-code">"replace"</span> clears <span class="inline-code">innerHTML</span> before mounting for both single nodes and collections (v3+). <span class="inline-code">"prepend"</span> inserts before existing children.</td>
               </tr>
               <tr>
                 <td><span class="inline-code">showLog</span></td>
@@ -207,7 +207,7 @@ appendToDom({
           </div>
           <pre><code>// Inspect registered global metadata
 console.log(window.ks.specToDom.meta);
-// Output: { version: "1.2.1", name: "spec-to-dom" }
+// Output: { version: "3.1.1", name: "spec-to-dom" }
 
 // Call directly from any script or console
 window.ks.specToDom.appendToDom({
